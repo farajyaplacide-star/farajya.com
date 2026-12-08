@@ -1,124 +1,199 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Farajya.Store | Movies &amp; Series</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Farajya.Store | Movies &amp; Series</title>
+
+    <!-- Website CSS -->
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/scripts.js" defer></script>
 
+    <!-- Supabase Library -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"
+        defer>
+    </script>
+
+    <!-- Your Website JavaScript -->
+    <script src="js/scripts.js" defer></script>
 </head>
+
 <body>
 
-<nav class="navbar">
-    <a class="nav-brand" href="#" aria-label="Farajya Store home">
-        <img src="assets/farajya-store-logo.webp" alt="Farajya Store Cinema">
-    </a>
-    <div class="nav-links">
-        <a href="#">Home</a>
-        <a href="#">Movies</a>
-        <a href="#">Series</a>
-        <a href="#">Support</a>
-        <a href="#">Discovery</a>
-    </div>
-    <input class="search-box" type="search" placeholder="Search movies &amp; series..." aria-label="Search movies and series">
-</nav>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a class="nav-brand" href="#" aria-label="Farajya Store home">
+            <img src="assets/farajya-store-logo.webp"
+                 alt="Farajya Store Cinema">
+        </a>
 
-<section class="hero">
-    <img class="hero-logo" src="assets/farajya-store-logo.webp" alt="Farajya Store Cinema">
-    <h1><span>Download Free Movies &amp; Series</span></h1>
-    <a class="hero-link" href="#latest-series">Explore Series</a>
-</section>
-
-<div class="header" id="latest-series">
-    <h2>Latest Series</h2>
-    <a href="#" class="view-all">View All →</a>
-</div>
-
-<div class="series-grid">
-    <div class="card">
-        <img src="https://picsum.photos/300/400?1" alt="Threesome series poster" loading="lazy">
-        <div class="card-content">
-            <h3>Threesome</h3>
-            <p class="episode">Episode 1</p>
-        </div>
-    </div>
-
-    <div class="card">
-        <img src="https://picsum.photos/300/400?2" alt="Nocturne series poster" loading="lazy">
-        <div class="card-content">
-            <h3>Nocturne</h3>
-            <p class="episode">Episode 4</p>
-        </div>
-    </div>
-
-    <div class="card">
-        <img src="https://picsum.photos/300/400?3" alt="Blood vs Duty series poster" loading="lazy">
-        <div class="card-content">
-            <h3>Blood vs Duty</h3>
-            <p class="episode">Episode 40</p>
-        </div>
-    </div>
-
-    <div class="card">
-        <img src="https://picsum.photos/300/400?4" alt="Banshee series poster" loading="lazy">
-        <div class="card-content">
-            <h3>Banshee</h3>
-            <p class="episode">Episode 2</p>
-        </div>
-    </div>
-
-    <div class="card">
-        <img src="https://picsum.photos/300/400?5" alt="Banshee Final series poster" loading="lazy">
-        <div class="card-content">
-            <h3>Banshee Final</h3>
-            <p class="episode">Episode 10</p>
-        </div>
-    </div>
-</div>
-<p class="search-status" role="status" aria-live="polite" hidden></p>
-
-
-<footer class="site-footer">
-    <div class="footer-contact">
-        <h3>Contact Us</h3>
-        <p><strong>Email:</strong> <a href="mailto:farajyaplacide@gmail.com">farajyaplacide@gmail.com</a></p>
-        <p><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/250792495327">+250 792 495 327</a></p>
-        <p><strong>Location:</strong> Kayonza, Rwanda</p>
-    </div>
-
-    <div class="footer-columns">
-        <div class="footer-column">
-            <h3>About</h3>
-            <a href="#about">About Us</a>
-            <a href="#contact">Contact</a>
-            <a href="#careers">Careers</a>
-        </div>
-        <div class="footer-column">
-            <h3>Links</h3>
+        <div class="nav-links">
             <a href="#">Home</a>
-            <a href="#movies">Movies</a>
-            <a href="#latest-series">Series</a>
+            <a href="#">Movies</a>
+            <a href="#">Series</a>
+            <a href="#">Support</a>
+            <a href="#">Discovery</a>
         </div>
-        <div class="footer-column">
-            <h3>Categories</h3>
-            <a href="#action">Action</a>
-            <a href="#comedy">Comedy</a>
-            <a href="#horror">Horror</a>
-        </div>
-        <div class="footer-column">
-            <h3>Social</h3>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
-        </div>
+
+        <input
+            class="search-box"
+            type="search"
+            placeholder="Search movies &amp; series..."
+            aria-label="Search movies and series">
+    </nav>
+
+    <!-- WELCOME SECTION -->
+    <section class="hero">
+        <img
+            class="hero-logo"
+            src="assets/farajya-store-logo.webp"
+            alt="Farajya Store Cinema">
+
+        <h1>
+            <span>Download Free Movies &amp; Series</span>
+        </h1>
+
+        <a class="hero-link" href="#latest-series">
+            Explore Series
+        </a>
+    </section>
+
+    <!-- LATEST SERIES -->
+    <div class="header" id="latest-series">
+        <h2>Latest Series</h2>
+        <a href="#" class="view-all">View All →</a>
     </div>
 
-    <div class="footer-bottom">
-        <p>© 2026 farajya.store . All Copyrights reserved.</p>
+    <div class="series-grid">
+
+        <div class="card">
+            <img src="https://picsum.photos/300/400?1"
+                 alt="Threesome series poster" loading="lazy">
+            <div class="card-content">
+                <h3>Threesome</h3>
+                <p class="episode">Episode 1</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/300/400?2"
+                 alt="Nocturne series poster" loading="lazy">
+            <div class="card-content">
+                <h3>Nocturne</h3>
+                <p class="episode">Episode 4</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/300/400?3"
+                 alt="Blood vs Duty series poster" loading="lazy">
+            <div class="card-content">
+                <h3>Blood vs Duty</h3>
+                <p class="episode">Episode 40</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/300/400?4"
+                 alt="Banshee series poster" loading="lazy">
+            <div class="card-content">
+                <h3>Banshee</h3>
+                <p class="episode">Episode 2</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/300/400?5"
+                 alt="Banshee Final series poster" loading="lazy">
+            <div class="card-content">
+                <h3>Banshee Final</h3>
+                <p class="episode">Episode 10</p>
+            </div>
+        </div>
+
     </div>
-</footer>
+
+    <p class="search-status"
+       role="status"
+       aria-live="polite"
+       hidden>
+    </p>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+
+            <p>
+                <strong>Email:</strong>
+                <a href="mailto:farajyaplacide@gmail.com">
+                    farajyaplacide@gmail.com
+                </a>
+            </p>
+
+            <p>
+                <strong>Phone / WhatsApp:</strong>
+                <a href="https://wa.me/250792495327">
+                    +250 792 495 327
+                </a>
+            </p>
+
+            <p>
+                <strong>Location:</strong> Kayonza, Rwanda
+            </p>
+        </div>
+
+        <div class="footer-columns">
+
+            <div class="footer-column">
+                <h3>About</h3>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
+                <a href="#careers">Careers</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Links</h3>
+                <a href="#">Home</a>
+                <a href="#movies">Movies</a>
+                <a href="#latest-series">Series</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Categories</h3>
+                <a href="#action">Action</a>
+                <a href="#comedy">Comedy</a>
+                <a href="#horror">Horror</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Social</h3>
+                <a href="https://www.facebook.com/"
+                   target="_blank" rel="noopener noreferrer">
+                    Facebook
+                </a>
+
+                <a href="https://www.instagram.com/"
+                   target="_blank" rel="noopener noreferrer">
+                    Instagram
+                </a>
+
+                <a href="https://www.youtube.com/"
+                   target="_blank" rel="noopener noreferrer">
+                    YouTube
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 farajya.store. All Copyrights reserved.</p>
+        </div>
+
+    </footer>
 
 </body>
 </html>
