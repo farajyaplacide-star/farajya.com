@@ -588,23 +588,156 @@ input:focus-visible {
 
 .auth-container h2{
     margin-bottom:20px;
+    font-size:26px;
+    line-height:1.35;
 }
+
+.auth-container .s-cre{ color:#ffd700; }
+.auth-container .s-ate{ color:#39d353; }
+.auth-container .s-your{ color:#ffffff; }
+.auth-container .s-fa{ color:#ff6b6b; }
+.auth-container .s-ra{ color:#f2c18c; }
+.auth-container .s-jya{ color:#4dc9ff; }
+.auth-container .s-dot{ color:#ffffff; }
+.auth-container .s-sto{ color:#c084fc; }
+.auth-container .s-re{ color:#fb923c; }
+.auth-container .s-ac{ color:#2dd4bf; }
+.auth-container .s-count{ color:#a3e635; }
 
 .auth-container input{
     width:100%;
     padding:12px;
     margin:10px 0;
-    border:none;
+    border:2px solid transparent;
     border-radius:8px;
+    font-size:15px;
+    box-sizing:border-box;
+}
+
+.auth-container input:focus{
+    outline:none;
+    border-color:#ef4444;
 }
 
 .auth-container button{
     width:100%;
     padding:12px;
+    margin-top:10px;
     background:#ef4444;
     color:white;
     border:none;
     border-radius:8px;
     cursor:pointer;
+    font-size:16px;
+    font-weight:700;
+    transition:background .2s ease;
+}
+
+.auth-container button:hover{
+    background:#dc2626;
+}
+
+.auth-container p{
+    margin-top:16px;
+    font-size:14px;
+}
+
+.auth-container a{
+    color:#f2c18c;
+    font-weight:700;
+    text-decoration:none;
+}
+
+.auth-container a:hover{
+    text-decoration:underline;
+}
+/* AUTH PAGES */
+
+.auth-page{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        rgba(7,19,43,.95),
+        rgba(7,19,43,.95)
+    ),
+    url("../assets/farajya-hero-background.png");
+    background-size:cover;
+    background-position:center;
+    padding:20px;
+}
+
+.auth-container{
+    width:100%;
+    max-width:450px;
+    background:#10244d;
+    border:1px solid rgba(184,115,51,.4);
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+.auth-logo{
+    width:160px;
+    display:block;
+    margin:0 auto 20px;
+}
+
+.auth-container h2{
+    text-align:center;
+    color:#b87333;
+    margin-bottom:25px;
+    font-size:28px;
+}
+
+.auth-container input{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    background:#1f2937;
+    color:white;
+    border:1px solid #27317a;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.auth-container input:focus{
+    outline:none;
+    border-color:#60a5fa;
+    box-shadow:0 0 0 3px rgba(96,165,250,.15);
+}
+
+.auth-container button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#b87333;
+    color:white;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.auth-container button:hover{
+    background:#d08b49;
+    transform:translateY(-2px);
+}
+
+.auth-container p{
+    text-align:center;
+    margin-top:20px;
+    color:#d0d0d0;
+}
+
+.auth-container a{
+    color:#60a5fa;
+    text-decoration:none;
+}
+
+.auth-container a:hover{
+    color:#93c5fd;
 }
 

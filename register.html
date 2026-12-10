@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login - Farajya.Store</title>
+<title>Register - Farajya.Store</title>
 
 <link rel="stylesheet" href="css/style.css">
 
@@ -13,17 +13,29 @@
 
 <div class="auth-container">
 
-<h2>Login to Farajya.Store</h2>
+<h2 aria-label="Create Your Farajya.Store Account">
+<span aria-hidden="true"><span class="s-cre">Cre</span><span class="s-ate">ate</span> <span class="s-your">Your</span><br><span class="s-fa">Fa</span><span class="s-ra">ra</span><span class="s-jya">jya</span><span class="s-dot">.</span><span class="s-sto">Sto</span><span class="s-re">re</span><br><span class="s-ac">Ac</span><span class="s-count">count</span></span>
+</h2>
 
-<input type="email" id="email" placeholder="Email">
+<form id="registerForm" autocomplete="on" onsubmit="event.preventDefault(); register();">
 
-<input type="password" id="password" placeholder="Password">
+<input type="text" id="username" name="username" placeholder="Ex: Placide" autocomplete="off" autocapitalize="words" spellcheck="false" required>
 
-<button onclick="login()">Login</button>
+<input type="email" id="email" name="email" placeholder="Email Address" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required>
+
+<input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password" required>
+
+<input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" autocomplete="current-password" required>
+
+<button type="submit">
+    Create Account
+</button>
+
+</form>
 
 <p>
-Don't have an account?
-<a href="register.html">Register</a>
+Already have an account?
+<a href="login.html">Login</a>
 </p>
 
 </div>
@@ -38,27 +50,49 @@ const supabaseKey =
 const supabaseClient =
 supabase.createClient(supabaseUrl, supabaseKey);
 
-async function login(){
+async function register(){
 
-const email =
-document.getElementById('email').value;
+    const username =
+    document.getElementById('username').value;
 
-const password =
-document.getElementById('password').value;
+    const email =
+    document.getElementById('email').value;
 
-const {error} =
-await supabaseClient.auth.signInWithPassword({
-email,
-password
-});
+    const password =
+    document.getElementById('password').value;
 
-if(error){
-alert(error.message);
-return;
-}
+    const confirmPassword =
+    document.getElementById('confirmPassword').value;
 
-alert('Login successful');
-window.location.href='index.html';
+    if(password !== confirmPassword){
+        alert("Passwords do not match");
+        return;
+    }
+
+    const { data, error } =
+    await supabaseClient.auth.signUp({
+        email,
+        password
+    });
+
+    if(error){
+        alert(error.message);
+        return;
+    }
+
+    await supabaseClient
+    .from('profiles')
+    .insert([
+        {
+            id: data.user.id,
+            email: email,
+            username: username,
+            role: 'user'
+        }
+    ]);
+
+    alert("Account created successfully!");
+    window.location.href = "login.html";
 }
 </script>
 

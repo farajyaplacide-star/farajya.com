@@ -1,65 +1,119 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login - Farajya.Store</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="css/style.css">
+    <title>Login - Farajya.Store</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
 
 <div class="auth-container">
 
-<h2>Login to Farajya.Store</h2>
+    <h2>Login to Farajya.Store</h2>
 
-<input type="email" id="email" placeholder="Email">
+    <form id="loginForm" autocomplete="on">
 
-<input type="password" id="password" placeholder="Password">
+        <label for="email">Email Address</label>
 
-<button onclick="login()">Login</button>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            autocomplete="username"
+            inputmode="email"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+        >
 
-<p>
-Don't have an account?
-<a href="register.html">Register</a>
-</p>
+        <label for="password">Password</label>
+
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+        >
+
+        <button type="submit" id="loginButton">
+            Login
+        </button>
+
+    </form>
+
+    <p>
+        Don't have an account?
+        <a href="register.html">Register</a>
+    </p>
 
 </div>
 
 <script>
 const supabaseUrl =
-'https://mwdlxbsxnediqnwzowkn.supabase.co';
+    'https://mwdlxbsxnediqnwzowkn.supabase.co';
 
 const supabaseKey =
-'sb_publishable_ynrJNUv_uMo5VW4noAWU2Q_BZl5Q1O8';
+    'sb_publishable_ynrJNUv_uMo5VW4noAWU2Q_BZl5Q1O8';
 
 const supabaseClient =
-supabase.createClient(supabaseUrl, supabaseKey);
+    supabase.createClient(supabaseUrl, supabaseKey);
 
-async function login(){
+const loginForm = document.getElementById('loginForm');
+const loginButton = document.getElementById('loginButton');
 
-const email =
-document.getElementById('email').value;
+loginForm.addEventListener('submit', async function(event) {
 
-const password =
-document.getElementById('password').value;
+    event.preventDefault();
 
-const {error} =
-await supabaseClient.auth.signInWithPassword({
-email,
-password
+    const email =
+        document.getElementById('email').value.trim();
+
+    const password =
+        document.getElementById('password').value;
+
+    loginButton.disabled = true;
+    loginButton.textContent = 'Logging in...';
+
+    try {
+
+        const { error } =
+            await supabaseClient.auth.signInWithPassword({
+                email,
+                password
+            });
+
+        if (error) {
+            alert(error.message);
+            return;
+        }
+
+        alert('Login successful!');
+
+        window.location.href = 'index.html';
+
+    } catch (error) {
+
+        console.error('Login error:', error);
+        alert('Something went wrong. Please try again.');
+
+    } finally {
+
+        loginButton.disabled = false;
+        loginButton.textContent = 'Login';
+
+    }
+
 });
-
-if(error){
-alert(error.message);
-return;
-}
-
-alert('Login successful');
-window.location.href='index.html';
-}
 </script>
 
 </body>
