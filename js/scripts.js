@@ -23,6 +23,8 @@
         supabaseKey
     );
 
+    window.supabaseClient = supabaseClient;
+
     console.log("Supabase client initialized successfully!");
 
     // =====================================
@@ -296,16 +298,46 @@
     // =====================================
 
     async function initializeWebsite() {
+
         await Promise.all([
             loadMovies(),
             loadSeries()
         ]);
 
+        checkUser();
+
         filterContent();
+
         observeCards();
     }
 
     initializeWebsite();
 
 })();
+async function checkUser() {
 
+    const {
+        data: { user }
+    } = await supabaseClient.auth.getUser();
+
+    if(user){
+
+        document.getElementById("authLinks").innerHTML = `
+            <a href="profile.html">My Profile</a>
+        `;
+
+        const signOutButton =
+            document.getElementById("signOutButton");
+
+        if(signOutButton){
+            signOutButton.hidden = false;
+        }
+    }
+}
+
+async function logout(){
+
+    await supabaseClient.auth.signOut();
+
+    window.location.href = "login.html";
+}

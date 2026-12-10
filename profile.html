@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Profile - Farajya.Store</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="auth-page">
+
+<div class="profile-container">
+
+    <img
+        src="assets/farajya-store-logo.webp"
+        alt="Farajya Store"
+        class="auth-logo">
+
+    <div class="profile-avatar">
+        👤
+    </div>
+
+    <h2>Welcome Back</h2>
+
+    <h3 id="username">Farajya</h3>
+
+    <p class="profile-email" id="profileEmail">
+        farajyapost@gmail.com
+    </p>
+
+<div id="editProfileForm" hidden>
+
+    <h3>Edit Your Profile</h3>
+
+    <form id="profileForm">
+
+        <input
+            type="text"
+            id="editUsername"
+            placeholder="Enter your username"
+            required
+        >
+
+        <input
+            type="email"
+            id="editEmail"
+            placeholder="Enter your email"
+            required
+        >
+
+        <button type="submit" class="profile-btn">
+            Save Changes
+        </button>
+
+        <button
+            type="button"
+            class="profile-btn"
+            onclick="cancelEdit()">
+            Cancel
+        </button>
+
+    </form>
+
+</div>
+
+
+    <p class="join-date" id="joinDate">
+        Member since December 2026
+    </p>
+
+    <div class="profile-stats">
+
+        <div class="stat-box">
+            <span id="moviesCount">12</span>
+            <p>Movies</p>
+        </div>
+
+        <div class="stat-box">
+            <span id="commentsCount">8</span>
+            <p>Comments</p>
+        </div>
+
+        <div class="stat-box">
+            <span id="favoritesCount">4</span>
+            <p>Favorites</p>
+        </div>
+
+    </div>
+
+    <button type="button" class="profile-btn" onclick="editProfile()">
+        ✏️ Edit Profile
+    </button>
+
+    <button type="button" class="profile-btn" onclick="myFavorites()">
+        ❤️ My Favorites
+    </button>
+
+    <button type="button" class="profile-btn" onclick="myComments()">
+        💬 My Comments
+    </button>
+
+    <button type="button" class="signout-btn" onclick="logout()">
+        🚪 Sign Out
+    </button>
+
+</div>
+
+<script>
+
+const supabaseUrl =
+"https://mwdlxbsxnediqnwzowkn.supabase.co";
+
+const supabaseKey =
+"sb_publishable_ynrJNUv_uMo5VW4noAWU2Q_BZl5Q1O8";
+
+const supabaseClient =
+supabase.createClient(
+supabaseUrl,
+supabaseKey
+);
+
+async function loadProfile(){
+
+const {
+data: { user }
+} = await supabaseClient.auth.getUser();
+
+if(!user){
+
+window.location.href =
+"login.html";
+
+return;
+}
+
+document.getElementById("profileEmail")
+.textContent = user.email;
+
+const { data: profile } =
+await supabaseClient
+.from('profiles')
+.select('username')
+.eq('id', user.id)
+.single();
+
+const username =
+(profile && profile.username) ||
+(user.user_metadata && user.user_metadata.username) ||
+'User';
+
+document.getElementById("username")
+.textContent = username;
+
+document.getElementById("joinDate")
+.textContent = 'Member since ' +
+new Date(user.created_at).toLocaleDateString('en-US', {
+month: 'long',
+year: 'numeric'
+});
+
+document.getElementById('moviesCount').textContent = movies.length;
+document.getElementById('commentsCount').textContent = comments.length;
+document.getElementById('favoritesCount').textContent = favorites.length;
+}
+
+async function logout(){
+
+await supabaseClient.auth.signOut();
+
+    window.location.href =
+    "login.html";
+}
+
+
+function editProfile() {
+
+    document.getElementById("editProfileForm").hidden = false;
+
+    document.getElementById("editUsername").value =
+        document.getElementById("username").textContent;
+
+    document.getElementById("editEmail").value =
+        document.getElementById("profileEmail").textContent;
+}
+
+function cancelEdit() {
+    document.getElementById("editProfileForm").hidden = true;
+}
+
+document.getElementById("profileForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const username =
+            document.getElementById("editUsername").value.trim();
+
+        const email =
+            document.getElementById("editEmail").value.trim();
+
+        const {
+            data: { user },
+            error: userError
+        } = await supabaseClient.auth.getUser();
+
+        if (userError || !user) {
+            alert("Please log in again.");
+            window.location.href = "login.html";
+            return;
+        }
+
+        // Update username in profiles table
+        const { error: profileError } = await supabaseClient
+            .from("profiles")
+            .upsert({
+                id: user.id,
+                username: username
+            }, {
+                onConflict: "id"
+            });
+
+        if (profileError) {
+            alert("Username update failed: " + profileError.message);
+            return;
+        }
+
+        // Update email if it has changed
+        if (email !== user.email) {
+
+            const { error: emailError } =
+                await supabaseClient.auth.updateUser({
+                    email: email
+                });
+
+            if (emailError) {
+                alert("Username saved, but email update failed: " +
+                    emailError.message);
+                return;
+            }
+
+            alert("Username saved! Check your new email for a confirmation link.");
+        } else {
+            alert("Profile updated successfully!");
+        }
+
+        document.getElementById("username").textContent = username;
+
+        document.getElementById("editProfileForm").hidden = true;
+
+        await loadProfile();
+    }
+);
+
+
+function myFavorites() {
+    alert("My Favorites feature coming soon.");
+}
+
+function myComments() {
+    window.location.href = "comments.html";
+}
+
+loadProfile();
+
+</script>
+
+</body>
+</html>

@@ -36,8 +36,10 @@
             <a href="#latest-series">Series</a>
             <a href="#categories">Categories</a>
             <a href="#social-media">Social Media</a>
-            <a href="login.html">Login</a>
-            <a href="register.html">Register</a>
+            <span id="authLinks">
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            </span>
         </div>
 
         <input
@@ -170,6 +172,15 @@
             <p>
                 © 2026 farajya.store. All Copyrights reserved.
             </p>
+
+            <button
+                type="button"
+                id="signOutButton"
+                class="sign-out-button"
+                onclick="logout()"
+                hidden>
+                Sign Out
+            </button>
 
         </div>
 
