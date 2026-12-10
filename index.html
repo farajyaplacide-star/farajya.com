@@ -16,7 +16,7 @@
         defer>
     </script>
 
-    <!-- Your Website JavaScript -->
+    <!-- Website JavaScript -->
     <script src="js/scripts.js" defer></script>
 </head>
 
@@ -24,6 +24,7 @@
 
     <!-- NAVIGATION -->
     <nav class="navbar">
+
         <a class="nav-brand" href="#" aria-label="Farajya Store home">
             <img src="assets/farajya-store-logo.webp"
                  alt="Farajya Store Cinema">
@@ -31,10 +32,12 @@
 
         <div class="nav-links">
             <a href="#">Home</a>
-            <a href="#">Movies</a>
-            <a href="#">Series</a>
-            <a href="#">Support</a>
-            <a href="#">Discovery</a>
+            <a href="#latest-movies">Movies</a>
+            <a href="#latest-series">Series</a>
+            <a href="#categories">Categories</a>
+            <a href="#social-media">Social Media</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
         </div>
 
         <input
@@ -42,90 +45,80 @@
             type="search"
             placeholder="Search movies &amp; series..."
             aria-label="Search movies and series">
+
     </nav>
 
     <!-- WELCOME SECTION -->
     <section class="hero">
+
         <img
             class="hero-logo"
             src="assets/farajya-store-logo.webp"
             alt="Farajya Store Cinema">
 
         <h1>
-            <span>Download Free Movies &amp; Series</span>
+            <span class="slide-text">
+                <span class="w-download">Download</span>
+                <span class="w-free">Free</span>
+                <span class="w-movies">Movies</span>
+                <span class="w-amp">&amp;</span>
+                <span class="w-series">Series</span>
+            </span>
         </h1>
 
         <a class="hero-link" href="#latest-series">
             Explore Series
         </a>
+
     </section>
+
+    <!-- LATEST MOVIES -->
+    <div class="header" id="latest-movies">
+        <h2>Latest Movies</h2>
+        <a href="#latest-movies" class="view-all">View All →</a>
+    </div>
+
+    <div class="series-grid movies-grid" id="movies-grid">
+        <!-- Movies loaded automatically from Supabase -->
+    </div>
+
+    <p
+        class="search-status"
+        id="movies-status"
+        role="status"
+        aria-live="polite">
+        Loading movies...
+    </p>
 
     <!-- LATEST SERIES -->
     <div class="header" id="latest-series">
         <h2>Latest Series</h2>
-        <a href="#" class="view-all">View All →</a>
+        <a href="#latest-series" class="view-all">View All →</a>
     </div>
 
-    <div class="series-grid">
-
-        <div class="card">
-            <img src="https://picsum.photos/300/400?1"
-                 alt="Threesome series poster" loading="lazy">
-            <div class="card-content">
-                <h3>Threesome</h3>
-                <p class="episode">Episode 1</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://picsum.photos/300/400?2"
-                 alt="Nocturne series poster" loading="lazy">
-            <div class="card-content">
-                <h3>Nocturne</h3>
-                <p class="episode">Episode 4</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://picsum.photos/300/400?3"
-                 alt="Blood vs Duty series poster" loading="lazy">
-            <div class="card-content">
-                <h3>Blood vs Duty</h3>
-                <p class="episode">Episode 40</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://picsum.photos/300/400?4"
-                 alt="Banshee series poster" loading="lazy">
-            <div class="card-content">
-                <h3>Banshee</h3>
-                <p class="episode">Episode 2</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://picsum.photos/300/400?5"
-                 alt="Banshee Final series poster" loading="lazy">
-            <div class="card-content">
-                <h3>Banshee Final</h3>
-                <p class="episode">Episode 10</p>
-            </div>
-        </div>
-
+    <div class="series-grid" id="series-grid">
+        <!-- Series loaded automatically from Supabase -->
     </div>
 
-    <p class="search-status"
-       role="status"
-       aria-live="polite"
-       hidden>
+    <p
+        class="search-status"
+        id="series-status"
+        role="status"
+        aria-live="polite">
+        Loading series...
     </p>
 
     <!-- FOOTER -->
-    <footer class="site-footer">
+    <footer class="site-footer" id="contact">
 
-        <div class="footer-contact">
-            <h3>Contact Us</h3>
+       
+
+        <!-- FOOTER COLUMNS -->
+        <div class="footer-columns">
+             <!-- CONTACT INFORMATION -->
+        <div class="footer-contact" id="support">
+
+            <h3>Support &amp; Contact Us</h3>
 
             <p>
                 <strong>Email:</strong>
@@ -144,53 +137,40 @@
             <p>
                 <strong>Location:</strong> Kayonza, Rwanda
             </p>
+
         </div>
 
-        <div class="footer-columns">
-
+            <!-- ABOUT -->
             <div class="footer-column">
+
                 <h3>About</h3>
-                <a href="#about">About Us</a>
-                <a href="#contact">Contact</a>
+
+                <a href="#contact">About Us</a>
+                <a href="#support">Contact</a>
                 <a href="#careers">Careers</a>
+
             </div>
 
+            <!-- QUICK LINKS -->
             <div class="footer-column">
-                <h3>Links</h3>
+
+                <h3>Quick Links</h3>
+
                 <a href="#">Home</a>
-                <a href="#movies">Movies</a>
+                <a href="#latest-movies">Movies</a>
                 <a href="#latest-series">Series</a>
-            </div>
 
-            <div class="footer-column">
-                <h3>Categories</h3>
-                <a href="#action">Action</a>
-                <a href="#comedy">Comedy</a>
-                <a href="#horror">Horror</a>
-            </div>
-
-            <div class="footer-column">
-                <h3>Social</h3>
-                <a href="https://www.facebook.com/"
-                   target="_blank" rel="noopener noreferrer">
-                    Facebook
-                </a>
-
-                <a href="https://www.instagram.com/"
-                   target="_blank" rel="noopener noreferrer">
-                    Instagram
-                </a>
-
-                <a href="https://www.youtube.com/"
-                   target="_blank" rel="noopener noreferrer">
-                    YouTube
-                </a>
             </div>
 
         </div>
 
+        <!-- COPYRIGHT -->
         <div class="footer-bottom">
-            <p>© 2026 farajya.store. All Copyrights reserved.</p>
+
+            <p>
+                © 2026 farajya.store. All Copyrights reserved.
+            </p>
+
         </div>
 
     </footer>
